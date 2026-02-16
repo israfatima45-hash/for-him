@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Evaluation System for Azfar</title>
+
+<style>
+body {
+  background: #0f172a;
+  font-family: Arial, sans-serif;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.card {
+  background: #111827;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  width: 380px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+button {
+  background: #3b82f6;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button:hover {
+  background: #2563eb;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 18px;
+  color: #93c5fd;
+  min-height: 40px;
+}
+
+/* Heart animation */
+.heart {
+  font-size: 40px;
+  animation: beat 1s infinite;
+  display: none;
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* Beating hearts background */
+.heart-bg {
+  position: absolute;
+  color: #f87171;
+  font-size: 20px;
+  animation: floatUp 5s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(1); opacity: 0.8; }
+  50% { transform: translateY(50vh) scale(1.2); opacity: 1; }
+  100% { transform: translateY(-50vh) scale(0.8); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Boy Evaluation System 💻</h2>
+  <p id="nameTitle">For: Azfar</p>
+
+  <button onclick="calculate()">Run Evaluation</button>
+  <br>
+  <button onclick="secret()">Secret Message</button>
+
+  <div id="result"></div>
+  <div class="heart" id="heart">❤️</div>
+</div>
+
+<script>
+// Typing animation function
+function typeText(element, text, speed=50) {
+  element.innerHTML = "";
+  let i = 0;
+  function typing() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+  typing();
+}
+
+// Beating hearts background
+function createHearts() {
+  for (let i = 0; i < 20; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart-bg";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (10 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    heart.innerHTML = "❤️";
+    document.body.appendChild(heart);
+  }
+}
+
+// Run once at start
+createHearts();
+
+function calculate() {
+  const resultDiv = document.getElementById("result");
+  typeText(resultDiv, "Analyzing traits of Azfar... 💻", 40);
+  
+  setTimeout(() => {
+    typeText(resultDiv, "Azfar scored 10/10 ✨\nCertified amazing human ❤️", 40);
+    document.getElementById("heart").style.display = "block";
+  }, 2000); // delay to simulate “thinking”
+}
+
+function secret() {
+  const resultDiv = document.getElementById("result");
+  typeText(resultDiv, "Secret message: I really like talking to you 🙂", 50);
+  document.getElementById("heart").style.display = "block";
+}
+</script>
+
+</body>
+</html>
